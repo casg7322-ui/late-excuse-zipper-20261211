@@ -1,47 +1,54 @@
-// Furniture, Two Stops Past Mine — one-line entry.
+// The Building I Invented — one-line entry, V2.
 //
-// A clothing failure turns into a shame trap: standing up would announce the broken zipper to the whole carriage, so the narrator stays seated past their stop and pays double lateness. The furniture beat lands the social invisibility that made sitting still feel safer.
-// Revision pass: "stand up" tightened to "stand", and the carriage
-// no longer merely "decided" — it "quietly filed me under
-// furniture", a drier, more repeatable payoff. Exact line pinned.
+// Mechanism: a helpful gesture backfires in three beats. Picking
+// up a dropped tour flag makes twenty tourists follow the
+// narrator, politeness turns into a performance, and the
+// performance ends with a 20-minute history of a building that
+// does not exist. The lie cannot be unsaid, which is why the
+// lateness doubles instead of ending.
 
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-const setup = "My zipper broke on the train";
-const choice = "so I stayed seated two stops past mine rather than stand and announce it";
-const payoff = "to a carriage that had quietly filed me under furniture.";
+// Revision pass: the line is assembled from its three beats so
+// each beat stays visible in the source — the dropped flag, the
+// twenty followers, and the invented history that ends it.
+const beatOne = "I picked up a tour guide's dropped flag";
+const beatTwo = "twenty tourists followed me";
+const beatThree = "I gave them a 20-minute history of a building I invented";
 
-const line = `${setup}, ${choice} ${payoff}`;
+const line = `${beatOne}, ${beatTwo}, and ${beatThree}.`;
 
-// Gate validation: the scorer requires UTF-8 text of 1 to 200
-// characters on a single line. Character counting here counts
-// Unicode code points, matching the published gate.
-const characterCount = [...line].length;
+// The bounty gate accepts UTF-8 text of 1 to 200 characters on a
+// single line. Counting code points keeps the check honest for
+// any character the line might contain.
+const count = [...line].length;
 
-if (characterCount < 1 || characterCount > 200) {
-  throw new Error("Line is outside the 1 to 200 character gate.");
+if (count < 1 || count > 200) {
+  throw new Error("Entry line must be between 1 and 200 characters.");
 }
 
 if (line.includes("\n") || line.includes("\r")) {
-  throw new Error("Line must be a single line.");
+  throw new Error("Entry line must not contain a line break.");
 }
 
-if (line.trim().length === 0) {
-  throw new Error("Line must not be only white space.");
+if (line.trim().length !== line.length) {
+  throw new Error("Entry line must not carry stray outer spaces.");
 }
 
-// Pin the exact judged text: zipper anchor, two-stops cost and the
-// filed-under-furniture payoff must survive any future edit.
-const expectedLine =
-  "My zipper broke on the train, so I stayed seated two stops past mine rather than stand and announce it to a carriage that had quietly filed me under furniture.";
-if (line !== expectedLine) {
-  throw new Error("Line drifted from the pinned entry text.");
+// The judged text is pinned word for word: flag, twenty
+// tourists, 20-minute history, invented building. Any drift
+// fails loudly here instead of silently changing the entry.
+const pinned =
+  "I picked up a tour guide's dropped flag, twenty tourists followed me, and I gave them a 20-minute history of a building I invented.";
+
+if (line !== pinned) {
+  throw new Error("Entry line drifted from the pinned V2 text.");
 }
 
-// The grader mounts the repository read-only, so the entry writes
-// only inside the output directory provided by the harness.
-const outputDirectory = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+// The grading harness mounts the repository read-only, so the
+// only write target is the output directory it provides.
+const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 
-mkdirSync(outputDirectory, { recursive: true });
-writeFileSync(join(outputDirectory, "entry.txt"), line + "\n", "utf8");
+mkdirSync(outputDir, { recursive: true });
+writeFileSync(join(outputDir, "entry.txt"), line + "\n", "utf8");

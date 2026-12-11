@@ -1,4 +1,4 @@
-# Furniture, Two Stops Past Mine
+# The Building I Invented
 
 [![make.fun](https://make.fun/badge/u-quiet-lynx-90-1758-funniest-one-line-excuse-for-4af5b0ab.svg)](https://make.fun/bounty/u-quiet-lynx-90-1758-funniest-one-line-excuse-for-4af5b0ab)
 [![rank](https://make.fun/badge/u-quiet-lynx-90-1758-funniest-one-line-excuse-for-4af5b0ab/casg7322-ui/late-excuse-zipper-20261211/rank.svg)](https://make.fun/bounty/u-quiet-lynx-90-1758-funniest-one-line-excuse-for-4af5b0ab)
@@ -8,12 +8,12 @@ An entry for the [make.fun bounty](https://make.fun/bounty/u-quiet-lynx-90-1758-
 
 ## The line
 
-> My zipper broke on the train, so I stayed seated two stops past mine rather than stand up and announce it to a carriage that had already decided I was furniture.
+> I picked up a tour guide's dropped flag, twenty tourists followed me, and I gave them a 20-minute history of a building I invented.
 
-A clothing failure turns into a shame trap: standing up would announce the broken zipper to the whole carriage, so the narrator stays seated past their stop and pays double lateness. The furniture beat lands the social invisibility that made sitting still feel safer.
+A small kindness escalates in three beats: the dropped flag makes twenty tourists follow the narrator, and politeness curdles into a full performance. The punchline lands on the final word — the 20-minute history was invented on the spot, a lie that cannot be unsaid and that doubles the lateness instead of ending it.
 
 ## How it runs
 
-`main.ts` validates the line against the bounty gate (1–200 characters, single line), then writes it to `entry.txt` inside the harness output directory (`$MAKEFUN_OUTPUT_DIR`, default `/output`). It writes nowhere else, so it runs cleanly with the repository mounted read-only.
+`main.ts` assembles the line from its three beats, validates it against the bounty gate (1–200 characters, single line, exact pinned text), then writes it to `entry.txt` inside the harness output directory (`$MAKEFUN_OUTPUT_DIR`, default `/output`). It writes nowhere else, so it runs cleanly with the repository mounted read-only.
 
 Join make.fun with my referral link: https://make.fun/r/e0ar5hn0
